@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, ScrollView, FlatList, TouchableOpacity, TextInp
 import { useFocusEffect } from '@react-navigation/native';
 import { useSelector, useDispatch } from 'react-redux';
 import { clearServiceLocation } from '../../Redux/slices/serviceLocationSlice';
-import { setPendingCustomPlanRequest } from '../../Redux/slices/onboardingSlice';
+import { setPendingCustomPlanRequest, selectOnboardingRoute } from '../../Redux/slices/onboardingSlice';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { lightColors as colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
@@ -120,6 +120,7 @@ function Services({ navigation, route }) {
   const refreshCartRef = useRef(refreshCart);
   const dispatch = useDispatch();
   const isAuthenticated = useSelector(s => s.user?.isAuthenticated);
+  const onboardingRoute = useSelector(selectOnboardingRoute);
 
   // Fresh-guest reset: this same screen backs both the onboarding "All Services"
   // (GuestServices) and the signed-in Services tab. When an UNauthenticated
@@ -336,6 +337,14 @@ function Services({ navigation, route }) {
     if (!isAuthenticated) {
       dispatch(setPendingCustomPlanRequest(true));
       navigation.navigate('Register');
+      return;
+    }
+    // Signed in but still mid-signup (no membership yet) — this screen is then
+    // the guest stack, which has no CustomPlanNew. Resume the wizard instead,
+    // with the quote flagged so OnboardingPayment bundles its fee.
+    if (onboardingRoute !== 'AppHome') {
+      dispatch(setPendingCustomPlanRequest(true));
+      navigation.navigate(onboardingRoute);
       return;
     }
     navigation.navigate('CustomPlanNew');
