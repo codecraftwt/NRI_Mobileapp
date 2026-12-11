@@ -326,17 +326,14 @@ function Services({ navigation, route }) {
     navigation.navigate('GuestServiceInfo', target);
   };
 
-  // Custom-task services (is_custom_task) are quote-only — tapping one always
-  // routes through the Create Account screen first (there's no route to carry
-  // the tapped service through registration, so flip pendingCustomPlanRequest
-  // instead: it survives the registration flow's store reset and makes
-  // OnboardingPayment.js auto-request this quote and bundle its fee into
-  // checkout, matching the web flow). An already-registered user taps "Sign
-  // In" from Register to reach Login and resumes normally from there.
-  const openCustomTaskService = () => {
+  // Custom-task services (is_custom_task) are quote-only. A guest fills in the
+  // public request form (POST /contact) — no registration needed. Clear any
+  // leftover pendingCustomPlanRequest so a later sign-up doesn't request (and
+  // charge for) the same quote again.
+  const openCustomTaskService = (service) => {
     if (!isAuthenticated) {
-      dispatch(setPendingCustomPlanRequest(true));
-      navigation.navigate('Register');
+      dispatch(setPendingCustomPlanRequest(false));
+      navigation.navigate('GuestQuoteRequest', { service });
       return;
     }
     // Signed in but still mid-signup (no membership yet) — this screen is then

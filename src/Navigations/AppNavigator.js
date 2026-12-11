@@ -39,6 +39,7 @@ import BillingPayments from '../Screens/NRI/BillingPayments';
 import CustomPlanPayment from '../Screens/NRI/CustomPlanPayment';
 import CustomPlanRequests from '../Screens/NRI/CustomPlanRequests';
 import CustomPlanNew from '../Screens/NRI/CustomPlanNew';
+import GuestQuoteRequest from '../Screens/NRI/GuestQuoteRequest';
 import AddonPackages from '../Screens/NRI/AddonPackages';
 import AddonSubscriptions from '../Screens/NRI/AddonSubscriptions';
 import ReportsMedia from '../Screens/NRI/ReportsMedia';
@@ -111,6 +112,7 @@ function GuestStack() {
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="ExploreServices" component={ExploreServices} />
       <Stack.Screen name="GuestServices" component={Services} />
+      <Stack.Screen name="GuestQuoteRequest" component={GuestQuoteRequest} />
       <Stack.Screen name="GuestServiceList" component={ServiceList} />
       <Stack.Screen name="GuestServiceInfo" component={ServiceInfo} />
       <Stack.Screen name="Cart" component={Cart} />
